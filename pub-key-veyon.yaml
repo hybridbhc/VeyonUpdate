@@ -1,6 +1,6 @@
 ---
 - name: Importuj klucz publiczny Veyon
-  hosts: s302
+  hosts: klienci
   become: true
 
   vars:
