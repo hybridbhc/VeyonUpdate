@@ -1,0 +1,11 @@
+- name: Sprawdź uprawnienia root w środowisku Semaphore
+  ansible.builtin.command: id -u
+  delegate_to: localhost
+  become: true
+  become_user: root
+  register: root_check
+  changed_when: false
+
+- name: Pokaż wynik
+  ansible.builtin.debug:
+    msg: "UID środowiska Semaphore: {{ root_check.stdout }}"
