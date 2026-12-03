@@ -10,8 +10,6 @@
           - id
           - -u
       delegate_to: localhost
-      become: true
-      become_user: root
       register: root_check
       changed_when: false
 
