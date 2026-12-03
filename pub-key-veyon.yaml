@@ -1,4 +1,4 @@
----
+"/mnt/sp3/SkryptyAuto/s302_public_key.pem"--
 - name: Importuj klucz publiczny Veyon
   hosts: klienci
   become: true
