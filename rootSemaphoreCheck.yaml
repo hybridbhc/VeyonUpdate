@@ -1,18 +1,15 @@
 ---
-- name: Sprawdź uprawnienia root w środowisku Semaphore
+- name: Sprawdź użytkownika środowiska Semaphore
   hosts: klienci
   gather_facts: false
 
   tasks:
-    - name: Sprawdź UID na localhost
-      ansible.builtin.command:
-        argv:
-          - id
-          - -u
+    - name: Wykonaj id na localhost
+      ansible.builtin.command: id -u
       delegate_to: localhost
       register: root_check
       changed_when: false
 
-    - name: Pokaż wynik
+    - name: Pokaż pełny wynik
       ansible.builtin.debug:
-        msg: "UID środowiska Semaphore: {{ root_check.stdout }}"
+        var: root_check
