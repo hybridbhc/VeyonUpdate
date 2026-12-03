@@ -4,7 +4,7 @@
   become: true
 
   vars:
-    smb_mount: "/mnt/sp3"
+    smb_mount:
     source_key: "/mnt/sp3/SkryptyAuto/s302_public_key.pem"
     smb_credentials: "/run/secrets/sp3_smb_credentials"
     key_name: "s302/public"
